@@ -463,3 +463,4 @@ the corpus. Please also cite the sources you use; `NOTICE.md` lists them.
 | Release | Version DOI |
 | --- | --- |
 | `v1.0.0` | [10.5281/zenodo.23501790](https://doi.org/10.5281/zenodo.23501790) |
+| `v1.1.0` | [10.5281/zenodo.23863039](https://doi.org/10.5281/zenodo.23863039) |
