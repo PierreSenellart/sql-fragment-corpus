@@ -258,14 +258,15 @@ smaller one.
 | label | name | queries | | within |
 |---|---|---:|---:|---:|
 | F0 | `select-project-join-union` | 3,610 | 27.1 % | 3,610 |
-| F1 | `relational-algebra` | 389 | 2.9 % | 3,999 |
-| F2 | `expressions-over-values` | 1,477 | 11.1 % | 5,476 |
-| F3 | `aggregation` | 2,354 | 17.7 % | 7,830 |
-| F4 | `conditions-on-aggregates` | 436 | 3.3 % | 8,266 |
-| F5 | `core-sql` | 2,036 | 15.3 % | 10,302 |
-| F6 | `ordered-sql` | 1,469 | 11.0 % | 11,771 |
-| F7 | `aggregate-values-as-data` | 1,239 | 9.3 % | 13,010 |
-| F8 | `recursion` | 58 | 0.4 % | 13,068 |
+| F1 | `positive-relational-algebra` | 352 | 2.6 % | 3,962 |
+| F2 | `relational-algebra` | 37 | 0.3 % | 3,999 |
+| F3 | `expressions-over-values` | 1,477 | 11.1 % | 5,476 |
+| F4 | `aggregation` | 2,354 | 17.7 % | 7,830 |
+| F5 | `conditions-on-aggregates` | 436 | 3.3 % | 8,266 |
+| F6 | `core-sql` | 2,036 | 15.3 % | 10,302 |
+| F7 | `ordered-sql` | 1,469 | 11.0 % | 11,771 |
+| F8 | `aggregate-values-as-data` | 1,239 | 9.3 % | 13,010 |
+| F9 | `recursion` | 58 | 0.4 % | 13,068 |
 | | `outside-the-levels` | 269 | 2.0 % | |
 
 These proportions describe this corpus. They are not claimed to hold for SQL
@@ -273,6 +274,22 @@ beyond these six sources.
 
 All 13,337 queries are labelled, including the 3,902 that are built by script.
 `labels/vocabulary.json` describes each fragment in a paragraph.
+
+### Changes in version 1.1.0
+
+Version 1.0.0 had nine levels, F0 to F8. Its F1, `relational-algebra`, held
+both the constructs that drop duplicates (DISTINCT, UNION, INTERSECT, GROUP BY
+without an aggregate, EXISTS, IN, ANY) and those that ask for what is absent
+(EXCEPT, NOT EXISTS, NOT IN and ALL on a column that cannot be NULL). Version
+1.1.0 splits it: F1, `positive-relational-algebra`, keeps the former, and a
+new F2, `relational-algebra`, holds the latter; the levels above are
+renumbered, F2 to F8 of version 1.0.0 being F3 to F9 here, with their names
+unchanged. The queries, the scenarios and the manifest are unchanged. Of the
+389 queries labelled F1 in version 1.0.0, 352 are F1 and 37 are F2 here (23 of
+SEDE, 14 of dba.stackexchange.com); every other label is the old one plus
+one. The split was made so that the levels of the chain coincide with the
+thresholds at which the provenance semantics the corpus was built for asks
+for one more property of its annotation domain.
 
 ## Files
 
