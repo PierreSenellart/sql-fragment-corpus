@@ -275,6 +275,15 @@ beyond these six sources.
 All 13,337 queries are labelled, including the 3,902 that are built by script.
 `labels/vocabulary.json` describes each fragment in a paragraph.
 
+### Changes in version 1.1.1
+
+Only the description of F5 in `labels/vocabulary.json` changes. The previous one
+wrongly listed an aggregate of an aggregate, which belongs to F8; said that the
+answer is still one row per group, which is not always so; and listed AND and
+NOT over subquery tests, where only OR calls for F5. It also left out
+aggregations whose result is processed further. The labels, the queries, the
+scenarios and the manifest are unchanged.
+
 ### Changes in version 1.1.0
 
 Version 1.0.0 had nine levels, F0 to F8. Its F1, `relational-algebra`, held

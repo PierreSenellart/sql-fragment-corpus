@@ -6,8 +6,8 @@ message: >-
   rather than the concept DOI, so that the citation names a specific state of
   the corpus.
 type: dataset
-version: "1.1.0"
-date-released: "2026-11-01"
+version: "1.1.1"
+date-released: "2026-12-03"
 authors:
   - family-names: Senellart
     given-names: Pierre

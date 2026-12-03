@@ -27,7 +27,7 @@
  {
   "label": "F5",
   "name": "conditions-on-aggregates",
-  "description": "Adds using an aggregate's value to decide something: HAVING, a condition on an aggregate computed in a subquery, an aggregate of an aggregate, and AND, OR or NOT over subquery tests. The answer is still one row per group, but which groups appear can now depend on an aggregate."
+  "description": "Adds conditions on aggregates, and aggregation before the last step of the query: HAVING; a condition on an aggregate computed in a subquery; and an aggregation whose result is processed further, by a join or by an outer aggregation that does not read the inner aggregate's value. It also adds OR over subquery tests: like HAVING, their provenance is defined by reading the whole condition at once. Which rows or groups appear can now depend on an aggregate or on such a condition."
  },
  {
   "label": "F6",
